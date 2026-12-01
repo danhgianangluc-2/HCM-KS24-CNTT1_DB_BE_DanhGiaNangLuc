@@ -8,8 +8,8 @@ Lớp:
 
 Tự đánh dấu phần đã xong trước mốc 1 (chỉ để GV tham khảo, không thay cho kết quả chấm):
 
-- [X] I1  - [X] I2  - [X] I3  - [ ] Endpoint GET /api/movies/{id}/showtimes
-- [X] F1  - [X] F2  - [X] F3  - [ ] API khách hàng (tạo, xem, danh sách, validate, lỗi)
+- [X] I1  - [X] I2  - [X] I3  - [X] Endpoint GET /api/movies/{id}/showtimes
+- [X] F1  - [X] F2  - [X] F3  - [X] API khách hàng (tạo, xem, danh sách, validate, lỗi)
 
 Ghi chú (nếu có):
 
