@@ -1,6 +1,10 @@
 package vn.rikkei.cinemabox.common;
 
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.dao.PessimisticLockingFailureException;
+import vn.rikkei.cinemabox.booking.NotEnoughSeatsException;
+import vn.rikkei.cinemabox.booking.InvalidBookingStateException;
+import vn.rikkei.cinemabox.payment.PaymentFailedException;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -21,6 +25,28 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(NotEnoughSeatsException.class)
+    public ResponseEntity<ApiError> handleSeats(NotEnoughSeatsException ex, HttpServletRequest req) {
+        return build(HttpStatus.CONFLICT, "NOT_ENOUGH_SEATS", ex.getMessage(), req, List.of());
+    }
+
+    @ExceptionHandler(InvalidBookingStateException.class)
+    public ResponseEntity<ApiError> handleBookingState(InvalidBookingStateException ex, HttpServletRequest req) {
+        return build(HttpStatus.CONFLICT, "INVALID_STATE", ex.getMessage(), req, List.of());
+    }
+
+    @ExceptionHandler(PaymentFailedException.class)
+    public ResponseEntity<ApiError> handlePayment(PaymentFailedException ex, HttpServletRequest req) {
+        return build(HttpStatus.PAYMENT_REQUIRED, "PAYMENT_FAILED", ex.getMessage(), req, List.of());
+    }
+
+    @ExceptionHandler(PessimisticLockingFailureException.class)
+    public ResponseEntity<ApiError> handleLock(PessimisticLockingFailureException ex, HttpServletRequest req) {
+        log.warn("Không lấy được khóa tại {}", req.getRequestURI(), ex);
+        return build(HttpStatus.SERVICE_UNAVAILABLE, "LOCK_TIMEOUT",
+                "Suất chiếu đang bận, vui lòng thử lại sau", req, List.of());
+    }
 
     private static final Logger log =
             LoggerFactory.getLogger(GlobalExceptionHandler.class);
